@@ -81,7 +81,7 @@
       "post": {
         "operationId": "calculate_engineering_manager_value",
         "summary": "What is this engineering manager worth on the market?",
-        "description": "Assess an engineering leader's market value: score 15 leadership skills across 5 pillars (people & talent, delivery & execution, technical direction, stakeholder influence, AI leverage), weighted by current level, get a total score, a level from Team Lead to Director/VP of Engineering, and a 2026...",
+        "description": "Assess an engineering leader's market value: score 15 leadership skills across 5 pillars (people & talent, delivery & execution, technical direction, stakeholder influence, AI leverage), weighted by current level, get a total score, a level from Team Lead to Director/VP of Engineering, and a...",
         "tags": [
           "salary",
           "career",
@@ -447,7 +447,7 @@
       "post": {
         "operationId": "build_mentoring_business_case",
         "summary": "How do I get my company to pay for mentoring?",
-        "description": "Build the case that gets your company to pay for leadership mentoring — everything on marian.coach/get-your-company-to-pay-for-mentoring/, personalised: the four-line value formula and the count-then-halve CFO rule, three worked examples (EM, Director, Staff Engineer), napkin math (senior people at...",
+        "description": "Build the case that gets your company to pay for leadership mentoring — everything on marian.coach/get-your-company-to-pay-for-mentoring/, personalised: the four-line value formula and the count-then-halve CFO rule, three worked examples (EM, Director, Staff Engineer), napkin math (senior people...",
         "tags": [
           "business-case",
           "mentoring",

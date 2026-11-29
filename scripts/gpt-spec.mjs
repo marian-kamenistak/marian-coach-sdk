@@ -11,7 +11,7 @@ const clean = (s) => s.replaceAll("Marian Kamenistak", "Marian");
 function shorten(s, max = 300) {
   s = clean(s);
   if (s.length <= max) return s;
-  const cut = s.slice(0, max);
+  const cut = s.slice(0, max - 3);
   const stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("; "));
   return (stop > 120 ? cut.slice(0, stop + 1) : cut.slice(0, cut.lastIndexOf(" ")) + "...");
 }
