@@ -35,6 +35,7 @@ Built by Marian, mentor for engineering leaders ([marian.coach](https://www.mari
 
 ```bash
 node scripts/generate.mjs --live     # refresh spec/openapi.json and regenerate typed methods
+node scripts/gpt-spec.mjs            # ChatGPT Actions variant (spec/openapi.gpt.json)
 cd js && npm install && npm test && npm run test:integration
 cd python && pip install -e ".[langchain,llamaindex,dev]" && pytest && pytest -m integration
 ```

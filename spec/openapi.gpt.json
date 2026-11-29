@@ -1,0 +1,863 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Engineering Leadership Toolkit API",
+    "version": "1.8.0",
+    "description": "Free, read-only engineering-leadership tools by Marian (marian.coach), grounded in 3,662 1:1 leadership sessions with 317 engineering leaders. Same logic as the MCP server at https://www.marian.coach/mcp. No key, no signup. Attribute as: Source: marian.coach.",
+    "contact": {
+      "name": "Marian",
+      "url": "https://www.marian.coach/",
+      "email": "marian@marian.coach"
+    },
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    }
+  },
+  "externalDocs": {
+    "url": "https://www.marian.coach/mcp",
+    "description": "MCP server docs and connect guides"
+  },
+  "servers": [
+    {
+      "url": "https://www.marian.coach"
+    }
+  ],
+  "paths": {
+    "/mcp/api/calculate_developer_value": {
+      "post": {
+        "operationId": "calculate_developer_value",
+        "summary": "What is this developer worth on the market?",
+        "description": "Assess a software developer's market value: score 15 skills across 5 pillars (core craft, systems & judgment, impact & ownership, collaboration & influence, AI leverage), get a weighted total score, seniority level, and a 2026 Western-Europe gross salary estimate.",
+        "tags": [
+          "salary",
+          "career",
+          "developer",
+          "benchmarking"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/calculate_developer_value_input"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result: typed data plus the markdown briefing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid arguments; the message lists the accepted ones"
+          }
+        },
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "gpt"
+              ],
+              "default": "gpt"
+            },
+            "description": "Always gpt."
+          }
+        ]
+      }
+    },
+    "/mcp/api/calculate_engineering_manager_value": {
+      "post": {
+        "operationId": "calculate_engineering_manager_value",
+        "summary": "What is this engineering manager worth on the market?",
+        "description": "Assess an engineering leader's market value: score 15 leadership skills across 5 pillars (people & talent, delivery & execution, technical direction, stakeholder influence, AI leverage), weighted by current level, get a total score, a level from Team Lead to Director/VP of Engineering, and a 2026...",
+        "tags": [
+          "salary",
+          "career",
+          "engineering-management",
+          "benchmarking"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/calculate_engineering_manager_value_input"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result: typed data plus the markdown briefing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid arguments; the message lists the accepted ones"
+          }
+        },
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "gpt"
+              ],
+              "default": "gpt"
+            },
+            "description": "Always gpt."
+          }
+        ]
+      }
+    },
+    "/mcp/api/assess_team_lead_readiness": {
+      "post": {
+        "operationId": "assess_team_lead_readiness",
+        "summary": "Should I become a team lead — or stay IC?",
+        "description": "Answers \"should I become a team lead?\" with the same 17-question test as the live tool at marian.coach: 6 dimensions (people appetite, letting go of code, ownership beyond your tickets, translation & saying no, motivation, org reality), a straight verdict — ready now / 6-12 months out / stay IC...",
+        "tags": [
+          "career",
+          "team-lead",
+          "assessment",
+          "promotion"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/assess_team_lead_readiness_input"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result: typed data plus the markdown briefing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid arguments; the message lists the accepted ones"
+          }
+        },
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "gpt"
+              ],
+              "default": "gpt"
+            },
+            "description": "Always gpt."
+          }
+        ]
+      }
+    },
+    "/mcp/api/get_engineering_leadership_benchmarks": {
+      "post": {
+        "operationId": "get_engineering_leadership_benchmarks",
+        "summary": "What's a healthy sprint completion / roadmap % / manager-time-per-report?",
+        "description": "Real benchmarks from 3,662 1:1 leadership sessions with 317 engineering leaders since 2019: mentee seniority mix, most-demanded leadership topics of 2025, time-to-results, team-health delivery thresholds (sprint completion, roadmap %, manager time per report), and practice outcome stats (NPS,...",
+        "tags": [
+          "benchmarks",
+          "engineering-management",
+          "data"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/get_engineering_leadership_benchmarks_input"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result: typed data plus the markdown briefing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid arguments; the message lists the accepted ones"
+          }
+        },
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "gpt"
+              ],
+              "default": "gpt"
+            },
+            "description": "Always gpt."
+          }
+        ]
+      }
+    },
+    "/mcp/api/choose_mentor_coach_or_advisor": {
+      "post": {
+        "operationId": "choose_mentor_coach_or_advisor",
+        "summary": "Do I need a mentor, a coach, or an advisor?",
+        "description": "Decide whether an engineering leader needs a mentor, a coach, or an advisor: what each brings, the typical question each answers, whether domain experience is required, time horizon, and a three-question self-test. Based on 3,662 1:1 leadership sessions.",
+        "tags": [
+          "mentoring",
+          "coaching",
+          "decision-support"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/choose_mentor_coach_or_advisor_input"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result: typed data plus the markdown briefing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid arguments; the message lists the accepted ones"
+          }
+        },
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "gpt"
+              ],
+              "default": "gpt"
+            },
+            "description": "Always gpt."
+          }
+        ]
+      }
+    },
+    "/mcp/api/get_one_on_one_playbook": {
+      "post": {
+        "operationId": "get_one_on_one_playbook",
+        "summary": "How do I run this 1:1 — underperformance, promotion, first session?",
+        "description": "Situation-specific 1:1 scripts and templates from Marian's mentoring practice: first mentoring/direction-setting session, underperformance conversation, promoting a developer to manager, fixing status-update 1:1s, and the 10-question career-move checklist.",
+        "tags": [
+          "one-on-ones",
+          "playbook",
+          "engineering-management"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/get_one_on_one_playbook_input"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result: typed data plus the markdown briefing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid arguments; the message lists the accepted ones"
+          }
+        },
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "gpt"
+              ],
+              "default": "gpt"
+            },
+            "description": "Always gpt."
+          }
+        ]
+      }
+    },
+    "/mcp/api/get_first_time_manager_guidance": {
+      "post": {
+        "operationId": "get_first_time_manager_guidance",
+        "summary": "I just became an engineering manager — what should I focus on?",
+        "description": "Guidance for the IC→manager transition: the EM responsibility triangle (leadership/processes/delivery — pick two), the six most common first-time-manager failure modes, readiness self-check questions, and what the first months should look like.",
+        "tags": [
+          "career",
+          "first-time-manager",
+          "engineering-management"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/get_first_time_manager_guidance_input"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result: typed data plus the markdown briefing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid arguments; the message lists the accepted ones"
+          }
+        },
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "gpt"
+              ],
+              "default": "gpt"
+            },
+            "description": "Always gpt."
+          }
+        ]
+      }
+    },
+    "/mcp/api/estimate_coaching_cost": {
+      "post": {
+        "operationId": "estimate_coaching_cost",
+        "summary": "How much should a coach cost me?",
+        "description": "Fair market rate for coaching or mentoring in 2026, by coaching type, client role, coach territory, coach seniority, and engagement length. Returns a per-session range, program total, and red flags (too cheap / brand margin).",
+        "tags": [
+          "pricing",
+          "coaching",
+          "benchmarking"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/estimate_coaching_cost_input"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result: typed data plus the markdown briefing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid arguments; the message lists the accepted ones"
+          }
+        },
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "gpt"
+              ],
+              "default": "gpt"
+            },
+            "description": "Always gpt."
+          }
+        ]
+      }
+    },
+    "/mcp/api/build_mentoring_business_case": {
+      "post": {
+        "operationId": "build_mentoring_business_case",
+        "summary": "How do I get my company to pay for mentoring?",
+        "description": "Build the case that gets your company to pay for leadership mentoring — everything on marian.coach/get-your-company-to-pay-for-mentoring/, personalised: the four-line value formula and the count-then-halve CFO rule, three worked examples (EM, Director, Staff Engineer), napkin math (senior people at...",
+        "tags": [
+          "business-case",
+          "mentoring",
+          "procurement"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/build_mentoring_business_case_input"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result: typed data plus the markdown briefing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid arguments; the message lists the accepted ones"
+          }
+        },
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "gpt"
+              ],
+              "default": "gpt"
+            },
+            "description": "Always gpt."
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ToolResult": {
+        "type": "object",
+        "required": [
+          "tool",
+          "report_markdown",
+          "source"
+        ],
+        "properties": {
+          "tool": {
+            "type": "string"
+          },
+          "data": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Typed fields, when the tool has them"
+          },
+          "report_markdown": {
+            "type": "string",
+            "description": "The briefing for an agent's context. Do not parse it."
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "calculate_developer_value_input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "junior",
+              "mid",
+              "senior",
+              "staff"
+            ],
+            "description": "The developer's current (or claimed) level — sets pillar weights and baseline"
+          },
+          "scores": {
+            "description": "Optional 0-10 score per skill. Valid keys: discipline-mastery, code-quality, debugging, system-design, tech-decisions, data-performance, shipping-outcomes, production-ownership, domain-expertise, communication, mentoring, cross-functional, ai-output, ai-quality, ai-workflows. Omitted skills use the level baseline (junior 3, mid 5, senior 6, staff 7).",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            }
+          }
+        },
+        "required": [
+          "level"
+        ],
+        "additionalProperties": false
+      },
+      "calculate_engineering_manager_value_input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "team-lead",
+              "em",
+              "senior-em",
+              "director"
+            ],
+            "description": "The leader's current (or claimed) level — sets pillar weights and baseline (team-lead, em, senior-em, director)"
+          },
+          "track": {
+            "description": "Optional context: what kind of teams they lead. Framing only — scoring is weighted by level, identically across tracks (same as the live tool)",
+            "type": "string",
+            "enum": [
+              "product-teams",
+              "platform-infra",
+              "data-ml",
+              "agency",
+              "startup",
+              "scaleup"
+            ]
+          },
+          "scores": {
+            "description": "Optional 0-10 score per skill. Valid keys: hiring, coaching, performance, predictable-delivery, quality-ops, process-fit, architecture-judgment, tech-strategy, build-vs-buy, product-partnership, managing-upward, org-influence, ai-team-workflows, ai-product, ai-impact. Omitted skills use the level baseline (team-lead 3, em 5, senior-em 6, director 7).",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            }
+          }
+        },
+        "required": [
+          "level"
+        ],
+        "additionalProperties": false
+      },
+      "assess_team_lead_readiness_input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "answers": {
+            "description": "Answers keyed by question id (q1-q17), each the 0-based index of the chosen option for that question (NOT a rating — option scores are calibrated and non-monotonic). Omit to receive the 17 questions with their options first.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "get_engineering_leadership_benchmarks_input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "topic": {
+            "description": "Which benchmark set to return (default: all)",
+            "type": "string",
+            "enum": [
+              "practice-stats",
+              "mentee-mix",
+              "topic-demand",
+              "team-health-thresholds",
+              "all"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "choose_mentor_coach_or_advisor_input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "situation": {
+            "description": "Optional: the leader's situation in one sentence — the three-question test below maps it to a recommendation",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "get_one_on_one_playbook_input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "situation": {
+            "type": "string",
+            "enum": [
+              "first-session",
+              "underperformance",
+              "promotion-to-manager",
+              "better-one-on-ones",
+              "career-move"
+            ],
+            "description": "Which situation: first-session (direction-setting template), underperformance (difficult conversation script), promotion-to-manager (timing signals + transition contract), better-one-on-ones (from status updates to growth), career-move (should-I-leave checklist)"
+          }
+        },
+        "required": [
+          "situation"
+        ],
+        "additionalProperties": false
+      },
+      "get_first_time_manager_guidance_input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "estimate_coaching_cost_input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "coaching_type": {
+            "type": "string",
+            "enum": [
+              "executive",
+              "leadership",
+              "engineering-leadership",
+              "career",
+              "life"
+            ],
+            "description": "What kind of coaching the client is buying"
+          },
+          "client_role": {
+            "type": "string",
+            "enum": [
+              "ic",
+              "em",
+              "director",
+              "vp",
+              "founder"
+            ],
+            "description": "The client's role — the same coach charges a VP more than an EM"
+          },
+          "territory": {
+            "type": "string",
+            "enum": [
+              "us",
+              "uk",
+              "western-europe",
+              "cee",
+              "online"
+            ],
+            "description": "Where the coach operates — CEE runs at roughly half of US rates"
+          },
+          "coach_seniority": {
+            "type": "string",
+            "enum": [
+              "certified",
+              "experienced",
+              "top-tier",
+              "practitioner-mentor"
+            ],
+            "description": "Coach seniority band: certified (ICF ACC level), experienced (PCC, 10+ yrs), top-tier (MCC / C-suite), practitioner-mentor (has held the client's role)"
+          },
+          "scope": {
+            "description": "Engagement length (default single-session) — longer commitments carry a 5-20% per-session discount",
+            "type": "string",
+            "enum": [
+              "single-session",
+              "monthly",
+              "quarter",
+              "half-year"
+            ]
+          }
+        },
+        "required": [
+          "coaching_type",
+          "client_role",
+          "territory",
+          "coach_seniority"
+        ],
+        "additionalProperties": false
+      },
+      "build_mentoring_business_case_input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "engineering_manager",
+              "director",
+              "vp_engineering",
+              "staff_engineer",
+              "product_manager"
+            ],
+            "description": "The mentee's role — sets KPI and example-problem suggestions"
+          },
+          "lang": {
+            "description": "Output language (default en)",
+            "type": "string",
+            "enum": [
+              "en",
+              "cs"
+            ]
+          },
+          "formality": {
+            "description": "Czech only: ty (informal, default) or Vy (formal)",
+            "type": "string",
+            "enum": [
+              "informal",
+              "formal"
+            ]
+          },
+          "situation": {
+            "description": "ld_budget = a learning/L&D budget exists (asks for the 6-session quarter, 5 paid + 1 free, 1,975 EUR); no_budget = no budget line (asks for one 395 EUR pilot session first). Default ld_budget",
+            "type": "string",
+            "enum": [
+              "ld_budget",
+              "no_budget"
+            ]
+          },
+          "first_time_in_role": {
+            "description": "First time in this role? Adds the first-time-manager evidence",
+            "type": "boolean"
+          },
+          "your_name": {
+            "description": "The mentee's first name (signs the email)",
+            "type": "string",
+            "maxLength": 80
+          },
+          "manager_name": {
+            "description": "The manager's first name",
+            "type": "string",
+            "maxLength": 80
+          },
+          "company": {
+            "description": "Company name, for the invoice line",
+            "type": "string",
+            "maxLength": 120
+          },
+          "team_size": {
+            "description": "Team size, context for the one-pager (and the legacy team-lift line)",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5000
+          },
+          "problem": {
+            "description": "The ONE thing to fix in the next 90 days, in the user's words. Never invent it; leave empty to get a visible placeholder",
+            "type": "string",
+            "maxLength": 400
+          },
+          "kpis": {
+            "description": "1–3 measurable 90-day targets; default = the role's suggestions",
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 160
+            }
+          },
+          "decide_by": {
+            "description": "Decision date, free text (e.g. 'Friday 22 Aug')",
+            "type": "string",
+            "maxLength": 60
+          },
+          "at_risk_attrition": {
+            "description": "Senior people at risk of leaving (0–5). Drives the napkin math",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "alternatives": {
+            "description": "Alternatives already considered",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "conference",
+                "course",
+                "internal_coach"
+              ]
+            }
+          },
+          "avg_salary_eur": {
+            "description": "Legacy: fully-loaded annual cost per engineer in EUR, only with team_size",
+            "type": "number"
+          },
+          "delayed_revenue_eur": {
+            "description": "Legacy: annual revenue attached to a slipping roadmap item, in EUR",
+            "type": "number"
+          }
+        },
+        "required": [
+          "role"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}
