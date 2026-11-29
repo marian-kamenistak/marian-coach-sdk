@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "marian-coach"
+version = "0.1.0"
+description = "Client for the free engineering-leadership API by Marian (marian.coach), with LangChain and LlamaIndex tools. Zero dependencies."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Marian Kamenistak", email = "marian@marian.coach" }]
+keywords = ["mcp", "engineering-management", "engineering-leadership", "langchain", "llamaindex", "ai-agents", "openapi"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+langchain = ["langchain-core>=0.3"]
+llamaindex = ["llama-index-core>=0.11", "pydantic>=2"]
+dev = ["pytest>=8", "build", "twine"]
+
+[project.urls]
+Homepage = "https://www.marian.coach/mcp"
+Source = "https://github.com/marian-kamenistak/marian-coach-sdk"
+Author = "https://www.marian.coach/"
+Community = "https://www.engineeringleaders.io/"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/marian_coach"]
+
+[tool.pytest.ini_options]
+markers = ["integration: hits the live API (run with -m integration)"]
+addopts = "-m 'not integration'"
