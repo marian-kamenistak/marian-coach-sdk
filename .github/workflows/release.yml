@@ -1,5 +1,6 @@
-# Publishes on a tag like v0.1.0. Needs repo secrets NPM_TOKEN (npm automation token)
-# and PYPI_API_TOKEN (PyPI token). Without them, publish by hand (see README, Release).
+# Publishes on a tag like v0.1.0. npm needs the repo secret NPM_TOKEN (granular token) until the
+# package exists and npm trusted publishing is configured for it. PyPI uses trusted publishing
+# (OIDC, no token): pending publisher marian-coach -> this repo, workflow release.yml, environment pypi.
 name: release
 on:
   push:
@@ -18,11 +19,13 @@ jobs:
         env: { NODE_AUTH_TOKEN: "${{ secrets.NPM_TOKEN }}" }
   pypi:
     runs-on: ubuntu-latest
+    environment: pypi
+    permissions: { contents: read, id-token: write }
     defaults: { run: { working-directory: python } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install build twine && python -m build && twine check dist/*
-      - run: twine upload dist/*
-        env: { TWINE_USERNAME: __token__, TWINE_PASSWORD: "${{ secrets.PYPI_API_TOKEN }}" }
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with: { packages-dir: python/dist }
